@@ -14,10 +14,12 @@ SENTENCE = (
 
 
 def main():
+    if len(SENTENCE) > 240:
+        raise ValueError(f"sentence is {len(SENTENCE)} chars, exceeds 240-char limit")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(SENTENCE + "\n")
+    with open(os.path.join(out_dir, "entry.txt"), "wb") as f:
+        f.write((SENTENCE + "\n").encode("utf-8"))
 
 
 if __name__ == "__main__":
